@@ -21,7 +21,7 @@
             <p>Keep your plans close, revisit your preferences, and find your next Egyptian experience.</p>
         </div>
         <div class="tourist-dashboard-actions">
-            <a class="button button-gold" asp-controller="Explore" asp-action="Index">Explore experiences <span aria-hidden="true">↗</span></a>
+            <a class="button button-gold" asp-controller="Explore" asp-action="All">Explore experiences <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" asp-controller="TouristBookings" asp-action="Index">My bookings</a>
             <a class="button button-outline" asp-controller="TouristPreferences" asp-action="Index">Edit preferences</a>
         </div>
@@ -63,7 +63,7 @@
                     <span aria-hidden="true">✳</span>
                     <h3>No upcoming confirmed booking</h3>
                     <p>Your next confirmed, paid booking will appear here. Explore local experiences to plan your trip.</p>
-                    <a class="button button-gold" asp-controller="Explore" asp-action="Index">Explore experiences</a>
+                    <a class="button button-gold" asp-controller="Explore" asp-action="All">Explore experiences</a>
                 </div>
             }
         </section>
@@ -144,7 +144,10 @@
     <section class="tourist-dashboard-recommendations" aria-labelledby="dashboard-recommendations-title">
         <div class="tourist-dashboard-section-heading">
             <div><span class="tourist-card-kicker">INSPIRED BY YOUR PREFERENCES</span><h2 id="dashboard-recommendations-title">Recommended for you</h2><p>Published experiences selected using your saved preferences.</p></div>
-            <a class="button button-outline" asp-controller="Recommendations" asp-action="Index">See all recommendations</a>
+            <div class="tourist-dashboard-recommendation-actions">
+                <a class="button button-outline" asp-controller="Recommendations" asp-action="Index">See all recommendations</a>
+                <a class="button button-gold" asp-controller="Explore" asp-action="All">Show all experiences</a>
+            </div>
         </div>
         @if (!Model.Recommendations.HasPreferences)
         {

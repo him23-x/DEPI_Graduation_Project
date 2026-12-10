@@ -33,11 +33,14 @@
             <div><span>Booking status</span><strong>@Model.BookingStatus</strong></div>
             <div><span>Payment status</span><strong>@Model.PaymentStatus</strong></div>
         </div>
-        <div asp-validation-summary="All" class="booking-validation-summary" role="alert"></div>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="All" class="booking-validation-summary" role="alert"></div>
+        }
         <form asp-action="CreateCheckoutSession" method="post" class="mock-payment-actions">
             @Html.AntiForgeryToken()
             <input type="hidden" name="bookingId" value="@Model.BookingId" />
-            <button type="submit" class="button button-gold booking-submit">Pay with Stripe</button>
+            <button type="submit" class="button button-gold booking-submit">Pay</button>
         </form>
         <small class="mock-payment-note">Payment updates the Payment status independently. The provider can review and accept your booking once Stripe confirms the payment.</small>
     </div>

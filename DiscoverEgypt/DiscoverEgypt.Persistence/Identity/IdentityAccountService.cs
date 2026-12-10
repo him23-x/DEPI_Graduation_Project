@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using DiscoverEgypt.Application.Contracts.Identity;
 using DiscoverEgypt.Application.Enums.Accounts;
 using DiscoverEgypt.Application.Responses.Accounts;
@@ -34,9 +35,12 @@ namespace DiscoverEgypt.Persistence.Identity
             if (!signIn.Succeeded)
                 return InvalidCredentials();
 
+            await RefreshMissingRoleClaimsAsync(user, rememberMe);
+
             var isHost = await _userManager.IsInRoleAsync(user, IdentityRoles.Host);
             var isTourist = await _userManager.IsInRoleAsync(user, IdentityRoles.Tourist);
-            return new AccountAuthenticationResponse(true, isHost, [], isTourist);
+            var isAdmin = await _userManager.IsInRoleAsync(user, IdentityRoles.Admin);
+            return new AccountAuthenticationResponse(true, isHost, [], isTourist, isAdmin);
         }
 
         public async Task<AccountAuthenticationResponse> RegisterAsync(
@@ -79,5 +83,18 @@ namespace DiscoverEgypt.Persistence.Identity
 
         private static AccountAuthenticationResponse InvalidCredentials() =>
             new(false, false, ["The email or password is incorrect."]);
+
+        private async Task RefreshMissingRoleClaimsAsync(ApplicationUser user, bool rememberMe)
+        {
+            var principal = await _signInManager.CreateUserPrincipalAsync(user);
+            var roles = await _userManager.GetRolesAsync(user);
+            var missingRoleClaims = roles
+                .Where(role => !principal.IsInRole(role))
+                .Select(role => new Claim(ClaimTypes.Role, role))
+                .ToArray();
+
+            if (missingRoleClaims.Length > 0)
+                await _signInManager.SignInWithClaimsAsync(user, rememberMe, missingRoleClaims);
+        }
     }
 }

@@ -80,7 +80,7 @@
                         }
                         else if (notification.Type == DiscoverEgypt.Domain.Enums.Notifications.NotificationType.ExperienceApprovalUpdate)
                         {
-                            <a asp-controller="Experiences" asp-action="Index">View experiences</a>
+                            <a asp-route="host-experiences" asp-route-action="Index">View experiences</a>
                         }
                         @if (!notification.IsRead)
                         {

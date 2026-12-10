@@ -220,11 +220,11 @@ namespace DiscoverEgypt.Tests
         {
             foreach (var actionName in new[]
                      {
-                         nameof(ExperiencesController.Approve), nameof(ExperiencesController.Reject),
-                         nameof(ExperiencesController.Unpublish), nameof(ExperiencesController.Republish)
+                         nameof(AdminExperiencesController.Approve), nameof(AdminExperiencesController.Reject),
+                         nameof(AdminExperiencesController.Unpublish), nameof(AdminExperiencesController.Republish)
                      })
             {
-                var method = typeof(ExperiencesController).GetMethod(actionName);
+                var method = typeof(AdminExperiencesController).GetMethod(actionName);
 
                 Assert.NotNull(method);
                 Assert.NotEmpty(method!.GetCustomAttributes(typeof(ValidateAntiForgeryTokenAttribute), inherit: true));
@@ -244,7 +244,7 @@ namespace DiscoverEgypt.Tests
         [Fact]
         public void AdminExperiencePages_RequireAdminRole()
         {
-            var attribute = typeof(ExperiencesController).GetCustomAttributes(typeof(AuthorizeAttribute), inherit: true)
+            var attribute = typeof(AdminExperiencesController).GetCustomAttributes(typeof(AuthorizeAttribute), inherit: true)
                 .Cast<AuthorizeAttribute>().Single();
 
             Assert.Equal("Admin", attribute.Roles);

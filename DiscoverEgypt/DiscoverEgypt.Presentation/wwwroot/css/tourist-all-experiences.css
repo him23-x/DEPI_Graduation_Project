@@ -1,0 +1,143 @@
+.all-experiences-page {
+    max-width: 1370px;
+    margin: 0 auto;
+    padding: 42px 32px 74px;
+    color: #30251f;
+}
+
+.all-experiences-heading { margin-bottom: 25px; }
+.all-experiences-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border: 1px solid #f2dca5;
+    border-radius: 999px;
+    background: #fffaf0;
+    color: #8b4c13;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+.all-experiences-eyebrow::before { width: 6px; height: 6px; border-radius: 50%; background: #c99426; content: ""; }
+.all-experiences-heading h1 { margin: 13px 0 4px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(36px, 4vw, 50px); line-height: 1.12; letter-spacing: -.035em; }
+.all-experiences-heading p { max-width: 760px; margin: 8px 0 0; color: #72665d; font-size: 16px; line-height: 1.7; }
+
+.all-experiences-search-panel,
+.all-experiences-filter-panel {
+    display: grid;
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e8dfd4;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 14px rgb(50 37 28 / 6%);
+}
+.all-experiences-search-panel { grid-template-columns: minmax(220px, 1.35fr) repeat(2, minmax(160px, 1fr)) auto; }
+.all-experiences-field { display: grid; gap: 6px; min-width: 0; }
+.all-experiences-field label,
+.all-experiences-budget-label { color: #8c7b6e; font-size: 10px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.all-experiences-field input,
+.all-experiences-field select,
+.all-experiences-budget-inputs input,
+.all-experiences-sort select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #e6ddd2;
+    border-radius: 12px;
+    outline: none;
+    background: #fcfaf8;
+    color: #382e28;
+    font: inherit;
+    font-size: 13px;
+}
+.all-experiences-field input:focus,
+.all-experiences-field select:focus,
+.all-experiences-budget-inputs input:focus,
+.all-experiences-sort select:focus { border-color: #c9952c; box-shadow: 0 0 0 3px rgb(201 149 44 / 13%); }
+.all-experiences-submit,
+.all-experiences-filter-button {
+    min-height: 43px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 12px;
+    background: #c9952c;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.all-experiences-submit:hover,
+.all-experiences-filter-button:hover { background: #ae7d20; }
+
+.all-experiences-filter-panel { grid-template-columns: auto minmax(230px, 340px) auto 1fr; margin-top: 13px; padding: 12px 15px; border-radius: 14px; box-shadow: none; }
+.all-experiences-budget-label { align-self: center; }
+.all-experiences-budget-inputs { display: flex; align-items: center; gap: 8px; }
+.all-experiences-budget-inputs input { height: 38px; }
+.all-experiences-filter-button { min-height: 38px; padding: 0 16px; border: 1px solid #e7ddcf; background: #f8f4ee; color: #51443a; font-size: 12px; }
+.all-experiences-filter-button:hover { background: #efe5d6; }
+.all-experiences-reset { justify-self: start; color: #75675c; font-size: 12px; }
+
+.all-experiences-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 25px 0 16px; }
+.all-experiences-toolbar > p { margin: 0; color: #5d5148; font-size: 14px; }
+.all-experiences-toolbar > p strong { color: #bf851b; }
+.all-experiences-sort { display: flex; align-items: center; gap: 10px; }
+.all-experiences-sort label { color: #8a7b70; font-size: 12px; }
+.all-experiences-sort select { width: auto; min-width: 170px; height: 38px; padding-right: 30px; background-color: transparent; }
+
+.all-experiences-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.all-experience-card { min-width: 0; overflow: hidden; border: 1px solid #e8dfd4; border-radius: 17px; background: #fff; box-shadow: 0 3px 10px rgb(50 37 28 / 5%); }
+.all-experience-image { position: relative; display: grid; height: 232px; place-items: center; overflow: hidden; background: #eee5d9; color: #c9952c; text-decoration: none; }
+.all-experience-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.all-experience-image:hover img { transform: scale(1.035); }
+.all-experience-image-fallback { font-size: 42px; }
+.all-experience-type { position: absolute; top: 13px; left: 13px; max-width: calc(100% - 26px); overflow: hidden; padding: 7px 11px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 999px; background: rgb(255 255 255 / 93%); color: #3d312a; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.all-experience-card-body { padding: 17px 18px 16px; }
+.all-experience-location { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #b47917; font-size: 10px; font-weight: 700; letter-spacing: .035em; text-transform: uppercase; }
+.all-experiences-verified { flex-shrink: 0; padding: 4px 8px; border-radius: 999px; background: #e9f4eb; color: #267c37; font-size: 9px; letter-spacing: 0; text-transform: none; }
+.all-experience-card h2 { margin: 12px 0 8px; font-family: "Playfair Display", Georgia, serif; font-size: 19px; line-height: 1.32; }
+.all-experience-card h2 a { color: inherit; text-decoration: none; }
+.all-experience-card h2 a:hover { color: #a86f11; }
+.all-experience-story { display: -webkit-box; min-height: 42px; margin: 0; overflow: hidden; color: #75675d; font-size: 12px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.all-experience-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 11px 0; border-top: 1px solid #eee7df; border-bottom: 1px solid #eee7df; color: #5e5147; font-size: 10px; }
+.all-experience-card-footer { display: flex; align-items: end; justify-content: space-between; gap: 10px; padding-top: 13px; }
+.all-experience-price { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 5px; color: #51443a; }
+.all-experience-price small:first-child { grid-column: 1 / -1; color: #988779; font-size: 10px; }
+.all-experience-price strong { font-size: 17px; }
+.all-experience-price small:last-child { font-size: 10px; }
+.all-experience-card-footer .button { min-height: 37px; padding: 0 14px; font-size: 11px; }
+
+.all-experiences-empty { padding: 55px 20px; border: 1px dashed #d8c9b5; border-radius: 18px; background: #fff; text-align: center; }
+.all-experiences-empty > span { color: #c9952c; font-size: 34px; }
+.all-experiences-empty h2 { margin: 10px 0 5px; font-family: "Playfair Display", Georgia, serif; }
+.all-experiences-empty p { margin: 0 0 18px; color: #75675d; }
+.all-experiences-pagination { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+.all-page-link { display: grid; min-width: 39px; height: 39px; padding: 0 10px; place-items: center; border: 1px solid #e3d9cc; border-radius: 11px; background: #fff; color: #51443a; font-size: 13px; text-decoration: none; }
+.all-page-link:hover,.all-page-link.current { border-color: #c9952c; background: #c9952c; color: #fff; }
+
+@media (max-width: 1000px) {
+    .all-experiences-search-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .all-experiences-keyword { grid-column: 1 / -1; }
+    .all-experiences-submit { grid-column: 1 / -1; }
+    .all-experiences-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (max-width: 650px) {
+    .all-experiences-page { padding: 28px 16px 48px; }
+    .all-experiences-heading h1 { font-size: 36px; }
+    .all-experiences-heading p { font-size: 14px; }
+    .all-experiences-search-panel { grid-template-columns: 1fr; padding: 13px; }
+    .all-experiences-keyword,.all-experiences-submit { grid-column: auto; }
+    .all-experiences-filter-panel { grid-template-columns: 1fr; align-items: stretch; gap: 9px; }
+    .all-experiences-budget-inputs { width: 100%; }
+    .all-experiences-budget-inputs input { flex: 1; }
+    .all-experiences-toolbar { align-items: flex-start; flex-direction: column; }
+    .all-experiences-sort { width: 100%; justify-content: space-between; }
+    .all-experiences-sort select { flex: 1; }
+    .all-experiences-grid { grid-template-columns: 1fr; gap: 15px; }
+    .all-experience-image { height: 220px; }
+}

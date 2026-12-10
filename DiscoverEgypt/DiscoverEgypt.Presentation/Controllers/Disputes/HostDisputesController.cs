@@ -9,18 +9,18 @@ namespace DiscoverEgypt.Presentation.Controllers.Disputes
 {
     [Authorize(Roles = "Host")]
     [Route("Host/Disputes")]
-    public sealed class DisputesController : Controller
+    public sealed class HostDisputesController : Controller
     {
         private readonly IMediator _mediator;
 
-        public DisputesController(IMediator mediator)
+        public HostDisputesController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
         private const int PageSize = 10;
 
-        [HttpGet("")]
+        [HttpGet("", Name = "host-disputes-index")]
         public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -29,14 +29,14 @@ namespace DiscoverEgypt.Presentation.Controllers.Disputes
 
             var result = await _mediator.Send(new GetHostDisputesQuery(userId, page, PageSize), cancellationToken);
             if (page > result.PageCount)
-                return RedirectToAction(nameof(Index), new { page = result.PageCount });
+                return RedirectToRoute("host-disputes-index", new { page = result.PageCount });
 
             ViewData["Title"] = "Host Disputes";
             ViewData["Section"] = "Disputes";
             return View(result);
         }
 
-        [HttpGet("{id:int}")]
+        [HttpGet("{id:int}", Name = "host-disputes-details")]
         public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

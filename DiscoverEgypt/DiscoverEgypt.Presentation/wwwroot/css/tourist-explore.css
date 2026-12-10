@@ -207,6 +207,8 @@ body.tourist-site { background:#fff; color:#2c221e; }
 .experience-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin:-9px 0 25px; }
 .experience-tabs a { padding:9px 13px; border:1px solid #e6dfd5; border-radius:999px; color:#675d52; font-size:9px; font-weight:700; text-decoration:none; }
 .experience-tabs a.selected,.experience-tabs a:hover { border-color:#c8952c; background:#c8952c; color:#fff; }
+.experience-tabs a.experience-show-all { border-color:#c8952c; background:#c8952c; color:#fff; }
+.experience-tabs a.experience-show-all:hover { border-color:#ae7d20; background:#ae7d20; }
 .explore-filter-panel { grid-template-columns:minmax(200px,1.5fr) repeat(3,minmax(130px,1fr)) auto; border-color:#e8e0d7; border-radius:12px; box-shadow:0 9px 24px rgba(44,34,30,.06); }
 .explore-search-field > div,.explore-filter-field select,.price-inputs input,.sort-form select { border-color:#e6dfd5; border-radius:7px; }
 .experience-grid { gap:20px; }
@@ -235,6 +237,8 @@ body.tourist-site { background:#fff; color:#2c221e; }
 .ledger-host small,.ledger-platform small { display:block; margin-top:6px; color:#796f63; font-size:9px; }
 .ledger-host > b,.ledger-platform > b { color:#53765e; font:700 20px "Playfair Display",serif; }
 .ledger-platform > b { color:#93723a; }
+.payment-refund-note { margin:15px 2px 0; color:#746a5e; font-size:10px; line-height:1.7; }
+.payment-refund-note strong { color:#42382f; }
 .safety-section { padding-top:80px; padding-bottom:78px; }
 .safety-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .safety-grid article { padding:23px 22px; border:1px solid #e9e3d9; border-radius:13px; background:#fff; }

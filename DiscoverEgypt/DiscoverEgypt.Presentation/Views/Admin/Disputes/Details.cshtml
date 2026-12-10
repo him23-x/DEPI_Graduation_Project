@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="~/css/admin-disputes.css" asp-append-version="true" />
 
 <main class="admin-disputes-page admin-dispute-details-page">
-    <a class="admin-dispute-back" asp-action="Index">← Back to dispute queue</a>
+    <a class="admin-dispute-back" asp-route="admin-disputes-index">← Back to dispute queue</a>
     <header class="admin-disputes-heading">
         <span>DISPUTE #@Model.DisputeId · @Model.BookingType BOOKING #@Model.BookingId</span>
         <h1>@Model.ServiceTitle</h1>
@@ -48,7 +48,7 @@
             <span class="admin-dispute-open-badge">Awaiting resolution</span>
             <h2>Resolve dispute</h2>
             <p>Provider fault refunds the remaining ServiceAmount and suspends the provider. Tourist fault keeps the ServiceAmount and bans the Tourist. NoFault creates neither refund nor sanction.</p>
-            <form asp-action="Resolve" asp-route-id="@Model.DisputeId" method="post" class="admin-dispute-resolution-form">
+            <form asp-route="admin-disputes-resolve" asp-route-id="@Model.DisputeId" method="post" class="admin-dispute-resolution-form">
                 @Html.AntiForgeryToken()
                 <label for="Outcome">Resolution outcome</label>
                 <select id="Outcome" name="Outcome" required>

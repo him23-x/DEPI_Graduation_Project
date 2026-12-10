@@ -15,16 +15,16 @@ using DiscoverEgypt.Domain.Enums.Experiences;
 namespace DiscoverEgypt.Presentation.Controllers.Experience
 {
     [Authorize(Roles = "Host")]
-    public sealed class ExperiencesController : Controller
+    public sealed class HostExperiencesController : Controller
     {
         private readonly IMediator _mediator;
         private readonly IExperienceReadinessService _readinessService;
-        private readonly ILogger<ExperiencesController> _logger;
+        private readonly ILogger<HostExperiencesController> _logger;
 
-        public ExperiencesController(
+        public HostExperiencesController(
             IMediator mediator,
             IExperienceReadinessService readinessService,
-            ILogger<ExperiencesController> logger)
+            ILogger<HostExperiencesController> logger)
         {
             _mediator = mediator;
             _readinessService = readinessService;
@@ -122,7 +122,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             }
 
             TempData["ExperienceNotice"] = "Your experience draft has been saved. Add at least one photo to continue.";
-            return RedirectToAction(nameof(Media), new { id = experienceId.Value });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id = experienceId.Value });
         }
 
         [HttpPost]
@@ -156,7 +156,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             }
 
             TempData["ExperienceNotice"] = "Your experience details have been saved. Continue with its media, evidence, and review.";
-            return RedirectToAction(nameof(Media), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
         }
 
         private void AddDraftValidationErrors(ValidationException exception)
@@ -219,7 +219,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             if (files.Count == 0)
             {
                 TempData["MediaError"] = "Choose at least one photo or MP4 video.";
-                return RedirectToAction(nameof(Media), new { id });
+                return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
             }
 
             var savedCount = 0;
@@ -251,7 +251,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             TempData[savedCount > 0 ? "MediaNotice" : "MediaError"] = savedCount > 0
                 ? $"Uploaded {savedCount} file{(savedCount == 1 ? "" : "s")}." + (failures.Count > 0 ? $" {string.Join(" ", failures.Distinct())}" : string.Empty)
                 : string.Join(" ", failures.Distinct());
-            return RedirectToAction(nameof(Media), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
         }
 
         [HttpPost]
@@ -263,7 +263,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             var result = await _mediator.Send(new SetHostExperienceMediaCoverCommand(userId, id, mediaId), cancellationToken);
             TempData[result == ExperienceMediaMutationOutcome.Success ? "MediaNotice" : "MediaError"] =
                 result == ExperienceMediaMutationOutcome.Success ? "Cover photo updated." : MediaResultMessage(result);
-            return RedirectToAction(nameof(Media), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
         }
 
         [HttpPost]
@@ -277,7 +277,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             {
                 TempData["MediaError"] = MediaResultMessage(result);
             }
-            return RedirectToAction(nameof(Media), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
         }
 
         [HttpPost]
@@ -289,7 +289,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             var result = await _mediator.Send(new DeleteHostExperienceMediaCommand(userId, id, mediaId), cancellationToken);
             TempData[result == ExperienceMediaMutationOutcome.Success ? "MediaNotice" : "MediaError"] =
                 result == ExperienceMediaMutationOutcome.Success ? "Media removed from this draft." : MediaResultMessage(result);
-            return RedirectToAction(nameof(Media), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Media), id });
         }
 
         [HttpGet]
@@ -340,7 +340,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             {
                 TempData["EvidenceError"] = exception.Errors.First().ErrorMessage;
             }
-            return RedirectToAction(nameof(Evidence), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Evidence), id });
         }
 
         [HttpPost]
@@ -354,7 +354,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             if (file is null || file.Length == 0)
             {
                 TempData["EvidenceError"] = "Choose a PDF, JPEG, or PNG file up to 10 MB.";
-                return RedirectToAction(nameof(Evidence), new { id });
+                return RedirectToRoute("host-experiences", new { action = nameof(Evidence), id });
             }
             await using var stream = file.OpenReadStream();
             try
@@ -367,7 +367,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             {
                 TempData["EvidenceError"] = "Evidence storage is unavailable or not private. Configure its private Azure container and try again.";
             }
-            return RedirectToAction(nameof(Evidence), new { id });
+                return RedirectToRoute("host-experiences", new { action = nameof(Evidence), id });
         }
 
         [HttpPost]
@@ -379,7 +379,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             var result = await _mediator.Send(new DeleteHostExperienceEvidenceFileCommand(userId, id, evidenceId), cancellationToken);
             TempData[result == ExperienceEvidenceMutationOutcome.Success ? "EvidenceNotice" : "EvidenceError"] =
                 result == ExperienceEvidenceMutationOutcome.Success ? "Evidence file removed from this draft." : EvidenceResultMessage(result);
-            return RedirectToAction(nameof(Evidence), new { id });
+            return RedirectToRoute("host-experiences", new { action = nameof(Evidence), id });
         }
 
         [HttpGet]
@@ -440,7 +440,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Experience
             if (result == ExperienceSubmissionOutcome.Success)
             {
                 TempData["ExperienceNotice"] = "Your experience has been submitted for review.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToRoute("host-experiences", new { action = nameof(Index) });
             }
             if (result == ExperienceSubmissionOutcome.ExperienceUnavailable) return NotFound();
             var review = await _mediator.Send(new GetHostExperienceSubmissionReviewQuery(userId, id), cancellationToken);

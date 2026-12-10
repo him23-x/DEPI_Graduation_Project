@@ -137,7 +137,7 @@
     {
         <form asp-action="Cancel" asp-route-id="@Model.BookingId" method="post" class="tourist-cancel-form" onsubmit="return confirm('Cancel this booking? The refund will follow the cancellation policy.');">
             @Html.AntiForgeryToken()
-            <p>Cancellation refund is calculated from the booking status and time until the scheduled start. The platform fee is not refundable.</p>
+            <p>Pending bookings refund the full service amount. For cancellations made at least 48 hours before the scheduled start, the service amount and platform fee are refunded. Within 48 hours, confirmed bookings refund 50% of the service amount and the platform fee is not refundable.</p>
             <button type="submit" class="button button-outline">Cancel this booking</button>
         </form>
     }

@@ -86,14 +86,16 @@ namespace DiscoverEgypt.Application.Features.Bookings.Services
 
             decimal refundAmount;
             decimal providerAmount;
+            var isAtLeast48HoursBeforeStart = scheduledStartUtc - nowUtc >= CancellationBoundary;
             if (details.BookingStatus == BookingStatus.Pending)
             {
-                refundAmount = details.ServiceAmount;
+                refundAmount = details.ServiceAmount
+                    + (isAtLeast48HoursBeforeStart ? details.PlatformFeeAmount : 0m);
                 providerAmount = 0m;
             }
-            else if (scheduledStartUtc - nowUtc >= CancellationBoundary)
+            else if (isAtLeast48HoursBeforeStart)
             {
-                refundAmount = details.ServiceAmount;
+                refundAmount = details.ServiceAmount + details.PlatformFeeAmount;
                 providerAmount = 0m;
             }
             else
@@ -105,7 +107,7 @@ namespace DiscoverEgypt.Application.Features.Bookings.Services
             PaymentStatus? updatedPaymentStatus = details.PaymentStatus switch
             {
                 PaymentStatus.Paid or PaymentStatus.PartiallyRefunded or PaymentStatus.Refunded =>
-                    providerAmount > 0m ? PaymentStatus.PartiallyRefunded : PaymentStatus.Refunded,
+                    refundAmount >= details.PaymentAmount ? PaymentStatus.Refunded : PaymentStatus.PartiallyRefunded,
                 _ => null
             };
 

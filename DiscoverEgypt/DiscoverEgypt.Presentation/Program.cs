@@ -74,7 +74,7 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "host-experiences",
     pattern: "Host/Experiences/{action=Index}/{id?}",
-    defaults: new { controller = "Experiences" })
+    defaults: new { controller = "HostExperiences" })
     .WithStaticAssets();
 
 app.MapControllerRoute(

@@ -47,7 +47,7 @@
                                 <td>@dispute.BookingStatus</td>
                                 <td><span class="admin-dispute-status">@dispute.DisputeStatus</span></td>
                                 <td>@HostDateTimeFormatter.Cairo(dispute.CreatedAt, "MMM d, yyyy · h:mm tt")</td>
-                                <td><a class="admin-dispute-review-link" asp-action="Details" asp-route-id="@dispute.DisputeId">Review dispute <span aria-hidden="true">→</span></a></td>
+                                <td><a class="admin-dispute-review-link" asp-route="admin-disputes-details" asp-route-id="@dispute.DisputeId">Review dispute <span aria-hidden="true">→</span></a></td>
                             </tr>
                         }
                     </tbody>
