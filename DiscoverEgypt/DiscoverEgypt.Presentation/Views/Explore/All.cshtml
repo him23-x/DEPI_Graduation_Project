@@ -1,0 +1,143 @@
+@model DiscoverEgypt.Application.Responses.Experiences.ExploreExperiencesResponse
+@{
+    Layout = "_TouristLayout";
+    ViewData["Title"] = "All cultural experiences";
+    ViewData["TouristPage"] = "all-experiences";
+}
+
+<main class="all-experiences-page">
+    <header class="all-experiences-heading">
+        <span class="all-experiences-eyebrow">CULTURAL DISCOVERY &amp; AUTHENTIC LIVING</span>
+        <h1>Explore Experiences</h1>
+        <p>Discover authentic Egyptian experiences hosted by local families, artisans, and cultural storytellers.</p>
+    </header>
+
+    <form method="get" asp-controller="Explore" asp-action="All" class="all-experiences-search-panel">
+        <div class="all-experiences-field all-experiences-keyword">
+            <label for="all-search">Search keyword</label>
+            <input id="all-search" name="search" value="@Model.Search" maxlength="150" placeholder="Search experiences, places, or crafts..." />
+        </div>
+        <div class="all-experiences-field">
+            <label for="all-area">Cultural region</label>
+            <select id="all-area" name="areaId">
+                <option value="">All regions</option>
+                @foreach (var area in Model.Areas)
+                {
+                    <option value="@area.Id" selected="@(Model.AreaId == area.Id ? "selected" : null)">@area.Name</option>
+                }
+            </select>
+        </div>
+        <div class="all-experiences-field">
+            <label for="all-type">Experience type</label>
+            <select id="all-type" name="typeId">
+                <option value="">All experience types</option>
+                @foreach (var type in Model.Types)
+                {
+                    <option value="@type.Id" selected="@(Model.TypeId == type.Id ? "selected" : null)">@type.Name</option>
+                }
+            </select>
+        </div>
+        <input type="hidden" name="minPrice" value="@Model.MinPrice" />
+        <input type="hidden" name="maxPrice" value="@Model.MaxPrice" />
+        <input type="hidden" name="sort" value="@Model.Sort" />
+        <button class="all-experiences-submit" type="submit">Find experiences <span aria-hidden="true">→</span></button>
+    </form>
+
+    <form method="get" asp-controller="Explore" asp-action="All" class="all-experiences-filter-panel">
+        <input type="hidden" name="search" value="@Model.Search" />
+        <input type="hidden" name="typeId" value="@Model.TypeId" />
+        <input type="hidden" name="areaId" value="@Model.AreaId" />
+        <input type="hidden" name="sort" value="@Model.Sort" />
+        <label class="all-experiences-budget-label" for="all-min-price">Budget (EGP)</label>
+        <div class="all-experiences-budget-inputs">
+            <input id="all-min-price" type="number" name="minPrice" min="0" step="1" value="@Model.MinPrice" placeholder="Min price" />
+            <span aria-hidden="true">–</span>
+            <input type="number" name="maxPrice" min="0" step="1" value="@Model.MaxPrice" placeholder="Max price" aria-label="Maximum price" />
+        </div>
+        <button class="all-experiences-filter-button" type="submit">Apply budget</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search) || Model.TypeId.HasValue || Model.AreaId.HasValue || Model.MinPrice.HasValue || Model.MaxPrice.HasValue)
+        {
+            <a class="all-experiences-reset" asp-controller="Explore" asp-action="All">Reset filters</a>
+        }
+    </form>
+
+    <div class="all-experiences-toolbar">
+        <p>Showing <strong>@Model.TotalCount</strong> verified cultural experiences</p>
+        <form method="get" asp-controller="Explore" asp-action="All" class="all-experiences-sort">
+            <input type="hidden" name="search" value="@Model.Search" />
+            <input type="hidden" name="typeId" value="@Model.TypeId" />
+            <input type="hidden" name="areaId" value="@Model.AreaId" />
+            <input type="hidden" name="minPrice" value="@Model.MinPrice" />
+            <input type="hidden" name="maxPrice" value="@Model.MaxPrice" />
+            <label for="all-sort">Sort by</label>
+            <select id="all-sort" name="sort" onchange="this.form.submit()">
+                <option value="newest" selected="@(Model.Sort == "newest" ? "selected" : null)">Recently added</option>
+                <option value="rating" selected="@(Model.Sort == "rating" ? "selected" : null)">Highest rated</option>
+                <option value="price-low" selected="@(Model.Sort == "price-low" ? "selected" : null)">Price: low to high</option>
+                <option value="price-high" selected="@(Model.Sort == "price-high" ? "selected" : null)">Price: high to low</option>
+            </select>
+        </form>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <section class="all-experiences-empty">
+            <span aria-hidden="true">✳</span>
+            <h2>No experiences found</h2>
+            <p>Try adjusting your search or filters to discover more local experiences.</p>
+            <a class="button button-outline" asp-controller="Explore" asp-action="All">Show all experiences</a>
+        </section>
+    }
+    else
+    {
+        <div class="all-experiences-grid">
+            @foreach (var experience in Model.Items)
+            {
+                <article class="all-experience-card">
+                    <a class="all-experience-image" asp-controller="ExperienceDetails" asp-action="Index" asp-route-id="@experience.Id" aria-label="View @experience.Title">
+                        @if (!string.IsNullOrWhiteSpace(experience.CoverImageKey))
+                        {
+                            <img src="@Url.Action("Image", "Explore", new { id = experience.Id })" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="all-experience-image-fallback" aria-hidden="true">✳</span>
+                        }
+                        <span class="all-experience-type">@experience.ExperienceType</span>
+                    </a>
+                    <div class="all-experience-card-body">
+                        <div class="all-experience-location"><span>@experience.CulturalArea</span><span class="all-experience-verified">✓ Verified local host</span></div>
+                        <h2><a asp-controller="ExperienceDetails" asp-action="Index" asp-route-id="@experience.Id">@experience.Title</a></h2>
+                        <p class="all-experience-story">@experience.CulturalStory</p>
+                        <div class="all-experience-meta">
+                            <span>@(experience.ReviewCount > 0 ? $"{experience.AverageRating:0.0} · {experience.ReviewCount} reviews" : "New experience")</span>
+                            <span>@(experience.DurationMinutes / 60)h @(experience.DurationMinutes % 60)m</span>
+                        </div>
+                        <div class="all-experience-card-footer">
+                            <span class="all-experience-price"><small>From</small><strong>EGP @experience.PricePerPerson.ToString("N0")</strong><small>/ person</small></span>
+                            <a class="button button-gold" asp-controller="ExperienceDetails" asp-action="Index" asp-route-id="@experience.Id">View experience</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="all-experiences-pagination" aria-label="Experience pages">
+                @if (Model.HasPreviousPage)
+                {
+                    <a class="all-page-link" asp-controller="Explore" asp-action="All" asp-route-search="@Model.Search" asp-route-typeId="@Model.TypeId" asp-route-areaId="@Model.AreaId" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page - 1)" aria-label="Previous page">←</a>
+                }
+                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                {
+                    <a class="all-page-link @(pageNumber == Model.Page ? "current" : string.Empty)" asp-controller="Explore" asp-action="All" asp-route-search="@Model.Search" asp-route-typeId="@Model.TypeId" asp-route-areaId="@Model.AreaId" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@pageNumber" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber</a>
+                }
+                @if (Model.HasNextPage)
+                {
+                    <a class="all-page-link" asp-controller="Explore" asp-action="All" asp-route-search="@Model.Search" asp-route-typeId="@Model.TypeId" asp-route-areaId="@Model.AreaId" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page + 1)" aria-label="Next page">→</a>
+                }
+            </nav>
+        }
+    }
+</main>

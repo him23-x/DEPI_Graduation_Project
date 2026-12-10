@@ -13,7 +13,7 @@
     {
         <div class="admin-review-alert admin-review-alert-error" role="alert">@errorMessage</div>
     }
-    <a class="admin-experience-back" asp-controller="Experiences" asp-action="Index">← Back to review queue</a>
+    <a class="admin-experience-back" asp-route="admin-experiences-index">← Back to review queue</a>
     <header class="admin-experiences-heading">
         <span>SUBMISSION #@Model.ExperienceId · @Model.ExperienceType</span>
         <h1>@Model.Title</h1>
@@ -105,11 +105,11 @@
                 <dl><div><dt>Photos</dt><dd>@Model.ImageCount</dd></div><div><dt>Videos</dt><dd>@Model.VideoCount</dd></div><div><dt>Evidence items</dt><dd>@Model.Evidence.Count</dd></div><div><dt>Declarations</dt><dd>@Model.Declarations.Count</dd></div></dl>
                 @if (Model.Status == DiscoverEgypt.Domain.Enums.Experiences.ExperienceStatus.PendingApproval)
                 {
-                    <form asp-action="Approve" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
+                    <form asp-route="admin-experiences-approve" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
                         @Html.AntiForgeryToken()
                         <button class="admin-review-decision-button admin-review-approve-button" type="submit" onclick="return confirm('Approve and publish this experience?');">Approve and publish</button>
                     </form>
-                    <form asp-action="Reject" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
+                    <form asp-route="admin-experiences-reject" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
                         @Html.AntiForgeryToken()
                         <label for="RejectionReason">Reason for rejection</label>
                         <textarea id="RejectionReason" name="RejectionReason" maxlength="1000" required>@ViewData["RejectionReason"]</textarea>
@@ -119,14 +119,14 @@
                 }
                 else if (Model.Status == DiscoverEgypt.Domain.Enums.Experiences.ExperienceStatus.Published)
                 {
-                    <form asp-action="Unpublish" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
+                    <form asp-route="admin-experiences-unpublish" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
                         @Html.AntiForgeryToken()
                         <button class="admin-review-decision-button admin-review-reject-button" type="submit" onclick="return confirm('Unpublish this experience? It will be hidden from tourists.');">Unpublish experience</button>
                     </form>
                 }
                 else if (Model.Status == DiscoverEgypt.Domain.Enums.Experiences.ExperienceStatus.Unpublished)
                 {
-                    <form asp-action="Republish" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
+                    <form asp-route="admin-experiences-republish" asp-route-id="@Model.ExperienceId" method="post" class="admin-review-form">
                         @Html.AntiForgeryToken()
                         <button class="admin-review-decision-button admin-review-approve-button" type="submit" onclick="return confirm('Check the requirements and republish this experience?');">Republish experience</button>
                     </form>

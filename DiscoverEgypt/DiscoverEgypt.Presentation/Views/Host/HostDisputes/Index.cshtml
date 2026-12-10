@@ -59,7 +59,7 @@ else
                         <span><small>Payout</small><strong>@(dispute.IsPayoutHeld ? "Held during dispute" : dispute.PayoutStatus?.ToString() ?? "Not available")</strong></span>
                     </div>
                 </div>
-                <a class="button button-secondary dispute-open-button" asp-controller="Disputes" asp-action="Details" asp-route-id="@dispute.DisputeId">View details</a>
+                <a class="button button-secondary dispute-open-button" asp-route="host-disputes-details" asp-route-id="@dispute.DisputeId">View details</a>
             </article>
         }
     </section>
@@ -69,11 +69,11 @@ else
         <nav aria-label="Dispute pages">
             @if (Model.Page > 1)
             {
-                <a asp-controller="Disputes" asp-action="Index" asp-route-page="@(Model.Page - 1)" aria-label="Previous page">Previous</a>
+                <a asp-route="host-disputes-index" asp-route-page="@(Model.Page - 1)" aria-label="Previous page">Previous</a>
             }
             @if (Model.Page < Model.PageCount)
             {
-                <a asp-controller="Disputes" asp-action="Index" asp-route-page="@(Model.Page + 1)" aria-label="Next page">Next</a>
+                <a asp-route="host-disputes-index" asp-route-page="@(Model.Page + 1)" aria-label="Next page">Next</a>
             }
         </nav>
     </div>

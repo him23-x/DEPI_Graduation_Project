@@ -12,13 +12,13 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
 {
     [Authorize(Roles = "Admin")]
     [Route("Admin/Experiences")]
-    public sealed class ExperiencesController : Controller
+    public sealed class AdminExperiencesController : Controller
     {
         private readonly IMediator _mediator;
 
-        public ExperiencesController(IMediator mediator) => _mediator = mediator;
+        public AdminExperiencesController(IMediator mediator) => _mediator = mediator;
 
-        [HttpGet("")]
+        [HttpGet("", Name = "admin-experiences-index")]
         public async Task<IActionResult> Index(CancellationToken cancellationToken)
         {
             var experiences = await _mediator.Send(new GetAdminExperienceQueueQuery(), cancellationToken);
@@ -26,7 +26,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             return View("~/Views/Admin/Experiences/Index.cshtml", experiences);
         }
 
-        [HttpGet("{id:int}")]
+        [HttpGet("{id:int}", Name = "admin-experiences-details")]
         public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
         {
             if (id <= 0) return NotFound();
@@ -38,12 +38,12 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             return View("~/Views/Admin/Experiences/Details.cshtml", experience);
         }
 
-        [HttpPost("{id:int}/approve")]
+        [HttpPost("{id:int}/approve", Name = "admin-experiences-approve")]
         [ValidateAntiForgeryToken]
         public Task<IActionResult> Approve(int id, CancellationToken cancellationToken) =>
             DecideAsync(id, ExperienceReviewDecision.Approve, new AdminExperienceDecisionDto(), cancellationToken);
 
-        [HttpPost("{id:int}/reject")]
+        [HttpPost("{id:int}/reject", Name = "admin-experiences-reject")]
         [ValidateAntiForgeryToken]
         public Task<IActionResult> Reject(
             int id,
@@ -51,12 +51,12 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             CancellationToken cancellationToken) =>
             DecideAsync(id, ExperienceReviewDecision.Reject, form, cancellationToken);
 
-        [HttpPost("{id:int}/unpublish")]
+        [HttpPost("{id:int}/unpublish", Name = "admin-experiences-unpublish")]
         [ValidateAntiForgeryToken]
         public Task<IActionResult> Unpublish(int id, CancellationToken cancellationToken) =>
             DecideAsync(id, ExperienceReviewDecision.Unpublish, new AdminExperienceDecisionDto(), cancellationToken);
 
-        [HttpPost("{id:int}/republish")]
+        [HttpPost("{id:int}/republish", Name = "admin-experiences-republish")]
         [ValidateAntiForgeryToken]
         public Task<IActionResult> Republish(int id, CancellationToken cancellationToken) =>
             DecideAsync(id, ExperienceReviewDecision.Republish, new AdminExperienceDecisionDto(), cancellationToken);
@@ -80,12 +80,12 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
                 if (response.Outcome == ExperienceReviewDecisionOutcome.NotPending)
                 {
                     TempData["AdminExperienceReviewError"] = "This experience is no longer waiting for review.";
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToRoute("admin-experiences-index");
                 }
                 if (response.Outcome is ExperienceReviewDecisionOutcome.NotPublished or ExperienceReviewDecisionOutcome.NotUnpublished)
                 {
                     TempData["AdminExperienceReviewError"] = "The experience status changed. Refresh the list and try again.";
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToRoute("admin-experiences-index");
                 }
                 if (response.Outcome == ExperienceReviewDecisionOutcome.RepublishPrerequisitesNotMet)
                 {
@@ -102,7 +102,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
                     ExperienceReviewDecision.Republish => "Experience republished.",
                     _ => "Experience status updated."
                 };
-                return RedirectToAction(nameof(Index));
+                return RedirectToRoute("admin-experiences-index");
             }
             catch (ValidationException exception)
             {
@@ -122,7 +122,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             if (experience is null)
             {
                 TempData["AdminExperienceReviewError"] = "This experience is no longer waiting for review.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToRoute("admin-experiences-index");
             }
 
             ViewData["Title"] = "Review experience";

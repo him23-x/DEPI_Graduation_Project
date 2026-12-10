@@ -135,7 +135,7 @@ namespace DiscoverEgypt.Tests
         [Fact]
         public void AdminDisputePages_RequireAdminRole()
         {
-            var attribute = typeof(DisputesController).GetCustomAttributes(typeof(AuthorizeAttribute), inherit: true)
+            var attribute = typeof(AdminDisputesController).GetCustomAttributes(typeof(AuthorizeAttribute), inherit: true)
                 .Cast<AuthorizeAttribute>().Single();
 
             Assert.Equal("Admin", attribute.Roles);
@@ -144,7 +144,7 @@ namespace DiscoverEgypt.Tests
         [Fact]
         public void ResolveAction_RequiresAntiforgery()
         {
-            var method = typeof(DisputesController).GetMethod(nameof(DisputesController.Resolve));
+            var method = typeof(AdminDisputesController).GetMethod(nameof(AdminDisputesController.Resolve));
 
             Assert.NotNull(method);
             Assert.NotEmpty(method!.GetCustomAttributes(typeof(ValidateAntiForgeryTokenAttribute), inherit: true));

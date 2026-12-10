@@ -34,11 +34,14 @@ namespace DiscoverEgypt.Presentation.Controllers.Account
                     return View(model);
                 }
 
-                if (!string.IsNullOrWhiteSpace(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
+                if (!string.IsNullOrWhiteSpace(model.ReturnUrl)
+                    && Url.IsLocalUrl(model.ReturnUrl)
+                    && CanAccessRoleSpecificReturnUrl(model.ReturnUrl, result))
                     return Redirect(model.ReturnUrl);
 
-                if (result.IsHost) return RedirectToAction("Index", "Experiences");
+                if (result.IsHost) return Redirect("/Host/Experiences");
                 if (result.IsTourist) return RedirectToAction("Index", "TouristDashboard");
+                if (result.IsAdmin) return Redirect("/Admin/Monitoring");
                 return RedirectToAction(nameof(Welcome));
             }
             catch (FluentValidation.ValidationException exception)
@@ -96,6 +99,30 @@ namespace DiscoverEgypt.Presentation.Controllers.Account
         private void AddErrors(IEnumerable<string> errors)
         {
             foreach (var error in errors) ModelState.AddModelError(string.Empty, error);
+        }
+
+        private static bool CanAccessRoleSpecificReturnUrl(
+            string returnUrl,
+            DiscoverEgypt.Application.Responses.Accounts.AccountAuthenticationResponse account)
+        {
+            if (TargetsAnyRoute(returnUrl, "Admin")) return account.IsAdmin;
+            if (TargetsAnyRoute(returnUrl, "Host", "Bookings", "Dashboard", "Earnings", "Profile"))
+                return account.IsHost;
+            if (TargetsAnyRoute(returnUrl,
+                "Tourist", "TouristDashboard", "TouristBookings", "TouristDisputes",
+                "TouristPreferences", "TouristReviews", "TouristNotifications",
+                "ExperienceBookings", "GuideBookings", "MockPayments", "Recommendations"))
+                return account.IsTourist;
+
+            return true;
+        }
+
+        private static bool TargetsAnyRoute(string returnUrl, params string[] routeRoots)
+        {
+            var path = returnUrl.Split('?', '#')[0];
+            return routeRoots.Any(routeRoot =>
+                path.Equals($"/{routeRoot}", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith($"/{routeRoot}/", StringComparison.OrdinalIgnoreCase));
         }
     }
 }

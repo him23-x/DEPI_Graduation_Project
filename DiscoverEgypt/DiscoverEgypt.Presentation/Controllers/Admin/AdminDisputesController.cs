@@ -12,13 +12,13 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
 {
     [Authorize(Roles = "Admin")]
     [Route("Admin/Disputes")]
-    public sealed class DisputesController : Controller
+    public sealed class AdminDisputesController : Controller
     {
         private readonly IMediator _mediator;
 
-        public DisputesController(IMediator mediator) => _mediator = mediator;
+        public AdminDisputesController(IMediator mediator) => _mediator = mediator;
 
-        [HttpGet("")]
+        [HttpGet("", Name = "admin-disputes-index")]
         public async Task<IActionResult> Index(CancellationToken cancellationToken)
         {
             var disputes = await _mediator.Send(new GetAdminDisputeQueueQuery(), cancellationToken);
@@ -26,7 +26,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             return View("~/Views/Admin/Disputes/Index.cshtml", disputes);
         }
 
-        [HttpGet("{id:int}")]
+        [HttpGet("{id:int}", Name = "admin-disputes-details")]
         public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
         {
             if (id <= 0) return NotFound();
@@ -37,7 +37,7 @@ namespace DiscoverEgypt.Presentation.Controllers.Admin
             return View("~/Views/Admin/Disputes/Details.cshtml", dispute);
         }
 
-        [HttpPost("{id:int}/resolve")]
+        [HttpPost("{id:int}/resolve", Name = "admin-disputes-resolve")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Resolve(
             int id,

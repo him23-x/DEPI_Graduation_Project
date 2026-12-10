@@ -32,11 +32,11 @@
             else if (Model.Role == "Host")
             {
                 <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
-                <a asp-controller="Experiences" asp-action="Index">My experiences</a>
+                <a asp-route="host-experiences" asp-route-action="Index">My experiences</a>
                 <a asp-controller="Bookings" asp-action="Index">Bookings</a>
                 <a asp-controller="Earnings" asp-action="Index">Earnings</a>
                 <a asp-controller="Reviews" asp-action="Index">Reviews</a>
-                <a asp-controller="Disputes" asp-action="Index">Disputes</a>
+                <a asp-route="host-disputes-index">Disputes</a>
                 <a asp-controller="Notifications" asp-action="Index">Notifications</a>
                 <a asp-controller="Profile" asp-action="Index">Profile</a>
             }

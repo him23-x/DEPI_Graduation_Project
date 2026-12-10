@@ -47,7 +47,7 @@
                                 <td><span class="admin-experience-status admin-experience-status-@experience.Status">@experience.Status</span></td>
                                 <td>@experience.ImageCount photos · @experience.VideoCount videos</td>
                                 <td>@HostDateTimeFormatter.Cairo(experience.SubmittedAt, "MMM d, yyyy · h:mm tt")</td>
-                                <td><a class="admin-review-link" asp-controller="Experiences" asp-action="Details" asp-route-id="@experience.ExperienceId">Inspect submission <span aria-hidden="true">→</span></a></td>
+                                <td><a class="admin-review-link" asp-route="admin-experiences-details" asp-route-id="@experience.ExperienceId">Inspect submission <span aria-hidden="true">→</span></a></td>
                             </tr>
                         }
                     </tbody>

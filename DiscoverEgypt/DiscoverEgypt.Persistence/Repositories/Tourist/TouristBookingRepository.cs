@@ -111,7 +111,7 @@ namespace DiscoverEgypt.Persistence.Repositories.Tourist
                 || (booking.Status != BookingStatus.Pending && booking.Status != BookingStatus.Confirmed)
                 || nowUtc >= DateTime.SpecifyKind(booking.ScheduledStart, DateTimeKind.Utc))
                 return BookingCancellationOutcome.NotCancellable;
-            if (refundAmount <= 0m || refundAmount > booking.ServiceAmount || providerAmount < 0m)
+            if (refundAmount <= 0m || refundAmount > booking.TotalAmount || providerAmount < 0m)
                 return BookingCancellationOutcome.NotCancellable;
             if (providerAmount > 0m && booking.Payout is not null && booking.Payout.Status != PayoutStatus.Pending)
                 return BookingCancellationOutcome.PayoutUnavailable;
@@ -122,10 +122,12 @@ namespace DiscoverEgypt.Persistence.Repositories.Tourist
                 booking.Payment.Status = updatedPaymentStatus.Value;
 
             var reason = cancelledStatus == BookingStatus.Pending
-                ? "Tourist cancelled a pending booking. The full service amount was recorded as a simulated refund; the platform fee is not refundable."
+                ? refundAmount > booking.ServiceAmount
+                    ? "Tourist cancelled a pending booking at least 48 hours before start. The full service amount and platform fee were recorded as a simulated refund."
+                    : "Tourist cancelled a pending booking less than 48 hours before start. The full service amount was recorded as a simulated refund; the platform fee is not refundable."
                 : providerAmount > 0m
                     ? "Tourist cancelled a confirmed booking less than 48 hours before start. Half of the service amount was recorded as a simulated refund and half allocated to the provider; the platform fee is not refundable."
-                    : "Tourist cancelled a confirmed booking at least 48 hours before start. The full service amount was recorded as a simulated refund; the platform fee is not refundable.";
+                    : "Tourist cancelled a confirmed booking at least 48 hours before start. The full service amount and platform fee were recorded as a simulated refund.";
 
             _dbContext.Refunds.Add(new Refund
             {

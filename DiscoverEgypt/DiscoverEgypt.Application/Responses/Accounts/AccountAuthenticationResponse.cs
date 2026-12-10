@@ -4,5 +4,6 @@ namespace DiscoverEgypt.Application.Responses.Accounts
         bool Succeeded,
         bool IsHost,
         IReadOnlyList<string> Errors,
-        bool IsTourist = false);
+        bool IsTourist = false,
+        bool IsAdmin = false);
 }

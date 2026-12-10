@@ -35,6 +35,24 @@ namespace DiscoverEgypt.Presentation.Controllers.Explore
             return View(results);
         }
 
+        [HttpGet("/Experiences")]
+        public async Task<IActionResult> All(
+            string? search,
+            int? typeId,
+            int? areaId,
+            decimal? minPrice,
+            decimal? maxPrice,
+            string? sort,
+            int page = 1,
+            CancellationToken cancellationToken = default)
+        {
+            var results = await _mediator.Send(new ExploreExperiencesQuery(
+                search, typeId, areaId, minPrice, maxPrice, sort, page), cancellationToken);
+            ViewData["Title"] = "All cultural experiences";
+            ViewData["TouristPage"] = "all-experiences";
+            return View(results);
+        }
+
         [HttpGet]
         public async Task<IActionResult> Image(int id, CancellationToken cancellationToken)
         {

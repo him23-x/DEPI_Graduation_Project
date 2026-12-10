@@ -25,7 +25,7 @@
         <h1>Host Dashboard</h1>
         <p>A current view of your experiences, bookings, payouts, and guest feedback.</p>
     </div>
-    <a class="button button-primary" asp-controller="Experiences" asp-action="Create">＋ Create experience</a>
+    <a class="button button-primary" asp-route="host-experiences" asp-route-action="Create">＋ Create experience</a>
 </section>
 
 <section class="dashboard-metric-grid" aria-label="Host performance metrics">
@@ -55,12 +55,12 @@
     <section class="dashboard-panel dashboard-status-panel" aria-labelledby="experience-status-heading">
         <div class="dashboard-panel-heading">
             <div><div class="eyebrow">YOUR EXPERIENCES</div><h2 id="experience-status-heading">Experience status</h2></div>
-            <a asp-controller="Experiences" asp-action="Index">View all</a>
+            <a asp-route="host-experiences" asp-route-action="Index">View all</a>
         </div>
         <div class="dashboard-status-list">
             @foreach (var item in Model.ExperienceStatuses)
             {
-                <a class="dashboard-status-row" asp-controller="Experiences" asp-action="Index" asp-route-status="@item.Status">
+                <a class="dashboard-status-row" asp-route="host-experiences" asp-route-action="Index" asp-route-status="@item.Status">
                     <span class="status-badge @StatusClass(item.Status)"><span></span>@StatusLabel(item.Status)</span>
                     <strong>@item.Count</strong>
                 </a>
