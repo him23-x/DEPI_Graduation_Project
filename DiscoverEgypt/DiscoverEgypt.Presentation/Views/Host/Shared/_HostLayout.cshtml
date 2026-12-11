@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Discover Egypt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/host-experiences.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/account-menu.css" asp-append-version="true" />
+</head>
+<body class="host-shell">
+    <aside class="host-sidebar">
+        <a class="host-brand" asp-route="host-experiences" asp-route-action="Index">
+            <span class="host-brand-mark">DE</span>
+            <span>Discover Egypt<small>HOST STUDIO</small></span>
+        </a>
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <nav class="host-nav" aria-label="Host navigation">
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : string.Empty)" asp-controller="Dashboard" asp-action="Index"><span class="nav-icon">⌂</span> Dashboard</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HostExperiences" ? "active" : string.Empty)" asp-route="host-experiences" asp-route-action="Index"><span class="nav-icon">✦</span> My Experiences</a>
+            <a class="host-nav-link" asp-controller="Guides" asp-action="Index">Approved Guides (Coming soon)</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Bookings" ? "active" : string.Empty)" asp-controller="Bookings" asp-action="Index"><span class="nav-icon">▤</span> Bookings</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Earnings" ? "active" : string.Empty)" asp-controller="Earnings" asp-action="Index"><span class="nav-icon">◈</span> Earnings</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reviews" ? "active" : string.Empty)" asp-controller="Reviews" asp-action="Index"><span class="nav-icon">❝</span> Reviews</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HostDisputes" ? "active" : string.Empty)" asp-route="host-disputes-index"><span class="nav-icon">⚖</span> Disputes</a>
+            <a class="host-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : string.Empty)" asp-controller="Profile" asp-action="Index"><span class="nav-icon">●</span> Profile</a>
+        </nav>
+    </aside>
+    <main class="host-main">
+        <header class="host-topbar">
+            <span>Host workspace <span class="breadcrumb-separator">/</span> <strong>@(ViewData["Section"] ?? "My Experiences")</strong></span>
+            @await Component.InvokeAsync("AccountMenu", new { placement = "host" })
+        </header>
+        <div class="host-content">@RenderBody()</div>
+    </main>
+    <script src="~/js/account-menu.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
